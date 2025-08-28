@@ -1,0 +1,1732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CET138 Full Stack Development ePortfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #3498db;
+            --success-color: #27ae60;
+            --warning-color: #f39c12;
+            --danger-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c3e50;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation Styles */
+        .navbar {
+            background: rgba(44, 62, 80, 0.95) !important;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--accent-color) !important;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            background: var(--gradient-1);
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" fill="rgba(255,255,255,0.1)"><polygon points="0,0 1000,0 1000,60 0,100"/></svg>') no-repeat center bottom;
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-section h1 {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-section .lead {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .btn-hero {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .btn-hero:hover {
+            background: white;
+            color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Card Styles */
+        .portfolio-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid #f0f0f0;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .card-header {
+            background: var(--gradient-1);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .card-header h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .card-body {
+            padding: 2rem;
+        }
+
+        .tech-badges {
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-badge {
+            background: var(--accent-color);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.2rem 0.5rem 0.2rem 0;
+            display: inline-block;
+            font-weight: 500;
+        }
+
+        .demo-section {
+            background: var(--light-bg);
+            border-radius: 10px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control {
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        /* Gallery Styles */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: var(--gradient-2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover::before {
+            opacity: 1;
+        }
+
+        .gallery-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 2;
+        }
+
+        .gallery-content i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .gallery-content h4 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Todo App Styles */
+        .todo-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .todo-header {
+            background: var(--gradient-3);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .todo-input {
+            display: flex;
+            padding: 1rem;
+            gap: 1rem;
+            background: #f8f9fa;
+        }
+
+        .todo-input input {
+            flex: 1;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px 15px;
+            font-size: 1rem;
+        }
+
+        .todo-list {
+            min-height: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .todo-item {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s ease;
+        }
+
+        .todo-item:hover {
+            background: #f8f9fa;
+        }
+
+        .todo-item.completed {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        .todo-item input[type="checkbox"] {
+            margin-right: 1rem;
+            transform: scale(1.2);
+        }
+
+        .todo-text {
+            flex: 1;
+            font-size: 1rem;
+        }
+
+        .todo-delete {
+            background: var(--danger-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .todo-delete:hover {
+            background: #c0392b;
+        }
+
+        /* Weather App Styles */
+        .weather-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--gradient-3);
+            border-radius: 20px;
+            color: white;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .weather-header {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .weather-search {
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .weather-search input {
+            flex: 1;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 20px;
+            font-size: 1rem;
+        }
+
+        .weather-search button {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            border-radius: 25px;
+            color: white;
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .weather-search button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .weather-info {
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .temperature {
+            font-size: 4rem;
+            font-weight: 300;
+            margin: 1rem 0;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .weather-detail {
+            background: rgba(255,255,255,0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* Bootstrap Demo Styles */
+        .bootstrap-demo {
+            background: var(--light-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .jumbotron {
+            background: var(--gradient-2);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animate-pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .weather-details {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-bg);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer h5 {
+            margin-bottom: 1rem;
+        }
+
+        .footer p {
+            opacity: 0.8;
+        }
+
+        /* Quick Navigation Buttons */
+        .quick-nav-btn {
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .quick-nav-btn:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            color: white;
+        }
+
+        .quick-nav-container {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            z-index: 10;
+        }
+
+        /* Responsive adjustments for quick nav */
+        @media (max-width: 992px) {
+            .quick-nav-container {
+                position: relative;
+                top: 0;
+                right: 0;
+                text-align: center;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .quick-nav-container .d-flex {
+                justify-content: center !important;
+            }
+            
+            .quick-nav-btn {
+                font-size: 0.8rem;
+                padding: 0.4rem 0.8rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#home">
+                <i class="fas fa-code"></i> CET138 ePortfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#fullstack">Full Stack</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#html">HTML</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#css">CSS</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#bootstrap">Bootstrap</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#javascript">JavaScript</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container">
+            <!-- Quick Navigation Buttons - Top Right -->
+            <div class="quick-nav-container">
+                <div class="d-flex flex-wrap gap-2 justify-content-end">
+                    <a href="#fullstack" class="btn btn-outline-light btn-sm px-3 py-2 quick-nav-btn">
+                        <i class="fas fa-layer-group me-1"></i> Full Stack
+                    </a>
+                    <a href="#html" class="btn btn-outline-light btn-sm px-3 py-2 quick-nav-btn">
+                        <i class="fab fa-html5 me-1"></i> HTML
+                    </a>
+                    <a href="#css" class="btn btn-outline-light btn-sm px-3 py-2 quick-nav-btn">
+                        <i class="fab fa-css3-alt me-1"></i> CSS
+                    </a>
+                    <a href="#bootstrap" class="btn btn-outline-light btn-sm px-3 py-2 quick-nav-btn">
+                        <i class="fab fa-bootstrap me-1"></i> Bootstrap
+                    </a>
+                    <a href="#javascript" class="btn btn-outline-light btn-sm px-3 py-2 quick-nav-btn">
+                        <i class="fab fa-js-square me-1"></i> JavaScript
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-content">
+                <h1><i class="fas fa-laptop-code"></i> Full Stack Development</h1>
+                <p class="lead">CET138 Assignment 1 - ePortfolio Showcase</p>
+                <p>Demonstrating comprehensive understanding of modern web development technologies</p>
+                <a href="#fullstack" class="btn-hero">
+                    <i class="fas fa-rocket"></i> Explore My Skills
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+
+        
+    <!-- 1. What is Full Stack Development -->
+    <section id="fullstack" class="section">
+        <div class="container">
+            <h2 class="section-title">1. What is Full Stack Development?</h2>
+            <p class="section-subtitle">Understanding the complete web development ecosystem</p>
+            
+            <div class="portfolio-card">
+                <div class="card-header">
+                    <h3><i class="fas fa-layer-group"></i> Full Stack Overview</h3>
+                    <p>Complete web application development from front-end to back-end</p>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-desktop" style="font-size: 3rem; color: var(--accent-color);"></i>
+                                <h4>Front-End Development</h4>
+                                <p><strong>Client-Side Programming</strong></p>
+                                <p class="small text-muted">Everything users see and interact with directly in their web browser. Focuses on user experience, visual design, and interactive functionality.</p>
+                                <div class="tech-badges">
+                                    <span class="tech-badge">HTML5</span>
+                                    <span class="tech-badge">CSS3</span>
+                                    <span class="tech-badge">JavaScript</span>
+                                    <span class="tech-badge">Bootstrap</span>
+                                </div>
+                                <ul class="list-unstyled mt-2 small">
+                                    <li>• Responsive web design</li>
+                                    <li>• User interface components</li>
+                                    <li>• Browser compatibility</li>
+                                    <li>• Performance optimization</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-server" style="font-size: 3rem; color: var(--success-color);"></i>
+                                <h4>Back-End Development</h4>
+                                <p><strong>Server-Side Programming</strong></p>
+                                <p class="small text-muted">The behind-the-scenes functionality that powers web applications. Handles data processing, storage, security, and server communication.</p>
+                                <div class="tech-badges">
+                                    <span class="tech-badge">Node.js</span>
+                                    <span class="tech-badge">PHP</span>
+                                    <span class="tech-badge">MySQL</span>
+                                    <span class="tech-badge">APIs</span>
+                                </div>
+                                <ul class="list-unstyled mt-2 small">
+                                    <li>• Database management</li>
+                                    <li>• Server logic and APIs</li>
+                                    <li>• Security and authentication</li>
+                                    <li>• Data processing</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center mb-4">
+                                <i class="fas fa-tools" style="font-size: 3rem; color: var(--warning-color);"></i>
+                                <h4>DevOps & Tools</h4>
+                                <p><strong>Development Operations</strong></p>
+                                <p class="small text-muted">Tools and practices that streamline development workflow, from code management to deployment and monitoring of applications.</p>
+                                <div class="tech-badges">
+                                    <span class="tech-badge">Git</span>
+                                    <span class="tech-badge">npm</span>
+                                    <span class="tech-badge">Webpack</span>
+                                    <span class="tech-badge">Docker</span>
+                                </div>
+                                <ul class="list-unstyled mt-2 small">
+                                    <li>• Version control systems</li>
+                                    <li>• Build and deployment tools</li>
+                                    <li>• Package management</li>
+                                    <li>• Testing and monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-section">
+                        <h5><i class="fas fa-lightbulb"></i> Comprehensive Definition of Full Stack Development</h5>
+                        
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <div class="p-4 bg-white border-start border-4 border-primary">
+                                    <h6 class="text-primary mb-3">What is Full Stack Development?</h6>
+                                    <p class="mb-3"><strong>Full Stack Development</strong> is the practice of developing both client-side (front-end) and server-side (back-end) portions of web applications. A full stack developer is proficient in multiple technologies and can handle all aspects of web development, from user interface design to server logic, database management, and deployment.</p>
+                                    
+                                    <p class="mb-3">The term "stack" refers to the combination of technologies used to build a complete web application. Popular stacks include:</p>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><strong>MEAN Stack:</strong> MongoDB, Express.js, Angular, Node.js</li>
+                                                <li><strong>MERN Stack:</strong> MongoDB, Express.js, React, Node.js</li>
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="list-unstyled">
+                                                <li><strong>LAMP Stack:</strong> Linux, Apache, MySQL, PHP</li>
+                                                <li><strong>Django Stack:</strong> Python, Django, PostgreSQL</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <h6><i class="fas fa-puzzle-piece text-info"></i> Core Competencies</h6>
+                                    <ul class="small mb-0">
+                                        <li><strong>Technical Skills:</strong> Programming languages, frameworks, databases</li>
+                                        <li><strong>Design Skills:</strong> UI/UX principles, responsive design, accessibility</li>
+                                        <li><strong>Problem-Solving:</strong> Debugging, optimization, architecture decisions</li>
+                                        <li><strong>Communication:</strong> Client requirements, team collaboration</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 bg-light rounded">
+                                    <h6><i class="fas fa-chart-line text-success"></i> Industry Demand</h6>
+                                    <ul class="small mb-0">
+                                        <li><strong>Versatility:</strong> Companies value developers who understand the full development cycle</li>
+                                        <li><strong>Cost-Effectiveness:</strong> One developer can handle multiple project aspects</li>
+                                        <li><strong>Innovation:</strong> Full understanding enables better architectural decisions</li>
+                                        <li><strong>Leadership:</strong> Technical leads often have full stack experience</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <h6><i class="fas fa-layer-group text-warning"></i> Development Layers Explained</h6>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 h-100" style="border-left: 4px solid #3498db !important;">
+                                            <h6 class="text-primary">Presentation Layer</h6>
+                                            <p class="small">What users see and interact with:</p>
+                                            <ul class="small">
+                                                <li>HTML structure and content</li>
+                                                <li>CSS styling and layout</li>
+                                                <li>JavaScript interactivity</li>
+                                                <li>Responsive design</li>
+                                                <li>Browser compatibility</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 h-100" style="border-left: 4px solid #27ae60 !important;">
+                                            <h6 class="text-success">Application Layer</h6>
+                                            <p class="small">Business logic and processing:</p>
+                                            <ul class="small">
+                                                <li>Server-side programming</li>
+                                                <li>API development</li>
+                                                <li>Authentication & security</li>
+                                                <li>Data validation</li>
+                                                <li>Business rule implementation</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="border rounded p-3 h-100" style="border-left: 4px solid #f39c12 !important;">
+                                            <h6 class="text-warning">Data Layer</h6>
+                                            <p class="small">Information storage and retrieval:</p>
+                                            <ul class="small">
+                                                <li>Database design</li>
+                                                <li>Data modeling</li>
+                                                <li>Query optimization</li>
+                                                <li>Data backup & recovery</li>
+                                                <li>Performance tuning</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <h5><i class="fas fa-lightbulb"></i> Why Full Stack Development Matters</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Complete project understanding:</strong> See how all pieces fit together</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Better team communication:</strong> Bridge between front-end and back-end teams</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Rapid prototyping capability:</strong> Build complete MVPs quickly</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Career versatility:</strong> Multiple job opportunities and roles</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Problem-solving versatility:</strong> Debug issues across the entire stack</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Entrepreneurial advantage:</strong> Build complete products independently</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Technical leadership:</strong> Make informed architectural decisions</li>
+                                    <li><i class="fas fa-check text-success me-2"></i><strong>Continuous learning:</strong> Stay current with evolving technologies</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 p-3 bg-info bg-opacity-10 border-start border-4 border-info rounded">
+                            <h6 class="text-info mb-2"><i class="fas fa-info-circle"></i> This Portfolio Demonstrates</h6>
+                            <p class="small mb-2">This ePortfolio showcases the front-end portion of full stack development, demonstrating:</p>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="small mb-0">
+                                        <li>✓ Semantic HTML structure and accessibility</li>
+                                        <li>✓ Modern CSS layout and responsive design</li>
+                                        <li>✓ JavaScript interactivity and API integration</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="small mb-0">
+                                        <li>✓ Bootstrap framework implementation</li>
+                                        <li>✓ Progressive enhancement principles</li>
+                                        <li>✓ Best practices for web development</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. HTML -->
+    <section id="html" class="section">
+        <div class="container">
+            <h2 class="section-title">2. HTML (HyperText Markup Language)</h2>
+            <p class="section-subtitle">The structural foundation of web development</p>
+            
+            <div class="portfolio-card">
+                <div class="card-header" style="background: var(--gradient-2);">
+                    <h3><i class="fab fa-html5"></i> HTML5 Demonstration</h3>
+                    <p>Semantic markup, accessibility, and form validation</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-badges">
+                        <span class="tech-badge">Semantic HTML</span>
+                        <span class="tech-badge">Form Validation</span>
+                        <span class="tech-badge">Accessibility</span>
+                        <span class="tech-badge">Progressive Enhancement</span>
+                    </div>
+                    
+                    <h5><i class="fas fa-info-circle"></i> HTML5 - The Foundation of Modern Web Development:</h5>
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <p><strong>HTML (HyperText Markup Language)</strong> is the standard markup language for creating web pages and web applications. HTML5, the latest version, introduces semantic elements, improved forms, multimedia support, and better accessibility features.</p>
+                        </div>
+                    </div>
+                    
+                    <h5><i class="fas fa-cogs"></i> Key Concepts Demonstrated:</h5>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul>
+                                <li><strong>Semantic Elements:</strong> header, nav, main, section, article, aside, footer</li>
+                                <li><strong>Form Elements:</strong> Various input types with validation</li>
+                                <li><strong>Accessibility:</strong> ARIA labels, proper heading structure</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li><strong>Media Integration:</strong> Images, video, audio elements</li>
+                                <li><strong>SEO Optimization:</strong> Meta tags, structured data</li>
+                                <li><strong>Performance:</strong> Optimized loading and caching</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-section">
+                        <h5><i class="fas fa-envelope"></i> Interactive Contact Form Demo</h5>
+                        <p><strong>What this demonstrates:</strong> HTML5 form validation, accessibility features, and semantic structure.</p>
+                        
+                        <form id="demoContactForm" class="row g-3" novalidate>
+                            <div class="col-md-6">
+                                <label for="demoFirstName" class="form-label">First Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="demoFirstName" required>
+                                <div class="invalid-feedback">Please provide a valid first name.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="demoLastName" class="form-label">Last Name <span class="text-danger">*</span></label>
+                                <input type="text" class="form-control" id="demoLastName" required>
+                                <div class="invalid-feedback">Please provide a valid last name.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="demoEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                                <input type="email" class="form-control" id="demoEmail" required>
+                                <div class="invalid-feedback">Please provide a valid email.</div>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="demoSubject" class="form-label">Subject <span class="text-danger">*</span></label>
+                                <select class="form-control" id="demoSubject" required>
+                                    <option value="">Choose...</option>
+                                    <option>General Inquiry</option>
+                                    <option>Technical Support</option>
+                                    <option>Feedback</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a subject.</div>
+                            </div>
+                            <div class="col-12">
+                                <label for="demoMessage" class="form-label">Message <span class="text-danger">*</span></label>
+                                <textarea class="form-control" id="demoMessage" rows="4" required></textarea>
+                                <div class="invalid-feedback">Please provide a message.</div>
+                            </div>
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="demoNewsletter">
+                                    <label class="form-check-label" for="demoNewsletter">
+                                        Subscribe to newsletter
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <button class="btn btn-primary" type="submit">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </div>
+                        </form>
+                        
+                        <div class="alert alert-success mt-3" id="htmlSuccessMessage" style="display: none;">
+                            <i class="fas fa-check-circle"></i> Form submitted successfully! This demonstrates HTML5 validation in action.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. CSS -->
+    <section id="css" class="section" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">3. CSS (Cascading Style Sheets)</h2>
+            <p class="section-subtitle">Styling, layout, and visual effects for modern web design</p>
+            
+            <div class="portfolio-card">
+                <div class="card-header" style="background: var(--gradient-3);">
+                    <h3><i class="fab fa-css3-alt"></i> CSS3 Advanced Techniques</h3>
+                    <p>Responsive design, animations, and modern layout systems</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-badges">
+                        <span class="tech-badge">Flexbox</span>
+                        <span class="tech-badge">CSS Grid</span>
+                        <span class="tech-badge">Animations</span>
+                        <span class="tech-badge">Media Queries</span>
+                        <span class="tech-badge">Custom Properties</span>
+                    </div>
+                    
+                    <h5><i class="fas fa-info-circle"></i> CSS3 - Styling and Layout for Modern Web Design:</h5>
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <p><strong>CSS (Cascading Style Sheets)</strong> is a stylesheet language used to describe the presentation of HTML documents. CSS3 introduces advanced features like animations, transforms, gradients, and flexible layout systems (Flexbox and Grid) that enable responsive, interactive, and visually appealing web designs.</p>
+                        </div>
+                    </div>
+                    
+                    <h5><i class="fas fa-palette"></i> CSS Features Demonstrated:</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-grip-horizontal"></i> Layout Techniques</h6>
+                            <ul class="list-unstyled">
+                                <li>• CSS Grid for complex layouts</li>
+                                <li>• Flexbox for component alignment</li>
+                                <li>• Positioning strategies</li>
+                                <li>• Mobile-first responsive design</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-magic"></i> Visual Effects</h6>
+                            <ul class="list-unstyled">
+                                <li>• CSS transitions and animations</li>
+                                <li>• Transform properties</li>
+                                <li>• Gradients and shadows</li>
+                                <li>• Pseudo-classes and elements</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-mobile-alt"></i> Modern Features</h6>
+                            <ul class="list-unstyled">
+                                <li>• Custom CSS properties (variables)</li>
+                                <li>• CSS functions (calc, clamp)</li>
+                                <li>• Advanced selectors</li>
+                                <li>• CSS methodologies (BEM)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-section">
+                        <h5><i class="fas fa-images"></i> Interactive Gallery Demo</h5>
+                        <p><strong>What this demonstrates:</strong> CSS Grid layout, hover animations, and responsive behavior.</p>
+                        
+                        <div class="gallery-grid">
+                            <div class="gallery-item" style="background: var(--gradient-1);">
+                                <div class="gallery-content">
+                                    <i class="fas fa-code"></i>
+                                    <h4>Responsive Grid</h4>
+                                    <p>CSS Grid Layout</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" style="background: var(--gradient-2);">
+                                <div class="gallery-content">
+                                    <i class="fas fa-paint-brush"></i>
+                                    <h4>Hover Effects</h4>
+                                    <p>CSS Animations</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" style="background: var(--gradient-3);">
+                                <div class="gallery-content">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <h4>Mobile First</h4>
+                                    <p>Responsive Design</p>
+                                </div>
+                            </div>
+                            <div class="gallery-item" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);">
+                                <div class="gallery-content">
+                                    <i class="fas fa-layer-group"></i>
+                                    <h4>Modern CSS</h4>
+                                    <p>Advanced Features</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded animate-pulse" style="background: linear-gradient(45deg, var(--accent-color), var(--success-color));">
+                                    <h6 class="text-white">CSS Animation Example</h6>
+                                    <p class="text-white mb-0">This box demonstrates CSS animations with the pulse effect</p>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="p-3 border rounded" style="background: var(--light-bg); transition: all 0.3s ease;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+                                    <h6>CSS Transforms</h6>
+                                    <p class="mb-0">Hover over this box to see CSS transform in action</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Bootstrap Framework -->
+    <section id="bootstrap" class="section">
+        <div class="container">
+            <h2 class="section-title">4. Bootstrap Framework</h2>
+            <p class="section-subtitle">Rapid development with responsive components and utilities</p>
+            
+            <div class="portfolio-card">
+                <div class="card-header" style="background: linear-gradient(135deg, #6f42c1, #e83e8c);">
+                    <h3><i class="fab fa-bootstrap"></i> Bootstrap 5 Implementation</h3>
+                    <p>Grid system, components, and utility classes for professional layouts</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-badges">
+                        <span class="tech-badge">Grid System</span>
+                        <span class="tech-badge">Components</span>
+                        <span class="tech-badge">Utilities</span>
+                        <span class="tech-badge">Responsive Design</span>
+                        <span class="tech-badge">JavaScript Components</span>
+                    </div>
+                    
+                    <h5><i class="fas fa-info-circle"></i> Bootstrap Framework - Accelerated Web Development:</h5>
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <p><strong>Bootstrap</strong> is the world's most popular CSS framework for building responsive, mobile-first websites. It provides a comprehensive collection of pre-built components, a powerful grid system, and utility classes that enable rapid development while maintaining design consistency and accessibility standards.</p>
+                        </div>
+                    </div>
+                    
+                    <h5><i class="fas fa-th-large"></i> Bootstrap Features Demonstrated:</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-grip"></i> Grid System</h6>
+                            <ul class="list-unstyled">
+                                <li>• 12-column responsive grid</li>
+                                <li>• Container and container-fluid</li>
+                                <li>• Breakpoint-specific classes</li>
+                                <li>• Gutters and spacing</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-puzzle-piece"></i> Components</h6>
+                            <ul class="list-unstyled">
+                                <li>• Navigation and navbar</li>
+                                <li>• Cards and buttons</li>
+                                <li>• Modals and alerts</li>
+                                <li>• Forms and inputs</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-tools"></i> Utilities</h6>
+                            <ul class="list-unstyled">
+                                <li>• Spacing (margin/padding)</li>
+                                <li>• Typography utilities</li>
+                                <li>• Color and background</li>
+                                <li>• Display and positioning</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="bootstrap-demo">
+                        <div class="jumbotron">
+                            <div class="container">
+                                <h1 class="display-4"><i class="fas fa-rocket"></i> Bootstrap Demo</h1>
+                                <p class="lead">This is a demonstration of Bootstrap's jumbotron component with responsive design.</p>
+                                <button class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#bootstrapModal">
+                                    <i class="fas fa-play"></i> Launch Demo Modal
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="container py-5">
+                            <div class="row g-4">
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="feature-card">
+                                        <i class="fas fa-mobile-alt feature-icon"></i>
+                                        <h5>Responsive Design</h5>
+                                        <p>Bootstrap's grid system ensures your website looks great on all devices, from mobile to desktop.</p>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-primary" style="width: 95%"></div>
+                                        </div>
+                                        <small class="text-muted">95% Mobile Friendly</small>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="feature-card">
+                                        <i class="fas fa-bolt feature-icon"></i>
+                                        <h5>Rapid Development</h5>
+                                        <p>Pre-built components and utilities accelerate development time and ensure consistency.</p>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-success" style="width: 90%"></div>
+                                        </div>
+                                        <small class="text-muted">90% Faster Development</small>
+                                    </div>
+                                </div>
+                                <div class="col-lg-4 col-md-6">
+                                    <div class="feature-card">
+                                        <i class="fas fa-users feature-icon"></i>
+                                        <h5>Team Collaboration</h5>
+                                        <p>Standardized components and naming conventions improve team workflow and maintainability.</p>
+                                        <div class="progress mb-3">
+                                            <div class="progress-bar bg-info" style="width: 85%"></div>
+                                        </div>
+                                        <small class="text-muted">85% Better Collaboration</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mt-5">
+                                <div class="col-12">
+                                    <div class="alert alert-info" role="alert">
+                                        <h4 class="alert-heading"><i class="fas fa-info-circle"></i> Bootstrap Grid Example</h4>
+                                        <p>This layout demonstrates Bootstrap's responsive grid system with different column sizes.</p>
+                                        <hr>
+                                        <div class="row text-center">
+                                            <div class="col-12 col-md-6 col-lg-3">
+                                                <div class="p-3 bg-primary text-white rounded mb-2">col-lg-3</div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-lg-3">
+                                                <div class="p-3 bg-secondary text-white rounded mb-2">col-lg-3</div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-lg-3">
+                                                <div class="p-3 bg-success text-white rounded mb-2">col-lg-3</div>
+                                            </div>
+                                            <div class="col-12 col-md-6 col-lg-3">
+                                                <div class="p-3 bg-warning text-dark rounded mb-2">col-lg-3</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap Modal -->
+    <div class="modal fade" id="bootstrapModal" tabindex="-1" aria-labelledby="bootstrapModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="bootstrapModalLabel">
+                        <i class="fas fa-star"></i> Bootstrap Modal Component
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6>Modal Features:</h6>
+                            <ul>
+                                <li>Responsive design</li>
+                                <li>Accessibility support</li>
+                                <li>Backdrop interaction</li>
+                                <li>Keyboard navigation</li>
+                                <li>Multiple sizes available</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Implementation:</h6>
+                            <p>This modal demonstrates Bootstrap's JavaScript component integration with proper ARIA attributes and responsive behavior.</p>
+                            <div class="badge bg-primary me-1">HTML</div>
+                            <div class="badge bg-success me-1">CSS</div>
+                            <div class="badge bg-warning me-1">JavaScript</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary">Save Changes</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. JavaScript -->
+    <section id="javascript" class="section" style="background: var(--light-bg);">
+        <div class="container">
+            <h2 class="section-title">5. JavaScript</h2>
+            <p class="section-subtitle">Interactive functionality and modern ES6+ features</p>
+            
+            <div class="portfolio-card">
+                <div class="card-header" style="background: linear-gradient(135deg, #f7971e, #ffd200);">
+                    <h3><i class="fab fa-js-square"></i> JavaScript ES6+ Implementation</h3>
+                    <p>DOM manipulation, API integration, and modern JavaScript features</p>
+                </div>
+                <div class="card-body">
+                    <div class="tech-badges">
+                        <span class="tech-badge">ES6+ Features</span>
+                        <span class="tech-badge">DOM Manipulation</span>
+                        <span class="tech-badge">Event Handling</span>
+                        <span class="tech-badge">API Integration</span>
+                        <span class="tech-badge">Async/Await</span>
+                        <span class="tech-badge">Local Storage</span>
+                    </div>
+                    
+                    <h5><i class="fas fa-info-circle"></i> JavaScript - The Programming Language of the Web:</h5>
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <p><strong>JavaScript</strong> is a high-level, interpreted programming language that enables interactive web pages and dynamic user experiences. Modern JavaScript (ES6+) includes features like arrow functions, promises, async/await, and modules that make code more readable, maintainable, and powerful. It's essential for front-end development and increasingly popular for back-end development with Node.js.</p>
+                        </div>
+                    </div>
+                    
+                    <h5><i class="fas fa-code"></i> JavaScript Concepts Demonstrated:</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-cogs"></i> Core Programming</h6>
+                            <ul class="list-unstyled">
+                                <li>• Variables and functions</li>
+                                <li>• Control structures</li>
+                                <li>• Objects and arrays</li>
+                                <li>• Event-driven programming</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-desktop"></i> DOM Manipulation</h6>
+                            <ul class="list-unstyled">
+                                <li>• Element selection and modification</li>
+                                <li>• Event listeners and handlers</li>
+                                <li>• Dynamic content creation</li>
+                                <li>• Form validation and processing</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6><i class="fas fa-sync-alt"></i> Modern Features</h6>
+                            <ul class="list-unstyled">
+                                <li>• Arrow functions and templates</li>
+                                <li>• Destructuring and spread</li>
+                                <li>• Promises and async/await</li>
+                                <li>• Modules and imports</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Todo Application Demo -->
+                    <div class="demo-section">
+                        <h5><i class="fas fa-tasks"></i> Interactive To-Do List Application</h5>
+                        <p><strong>What this demonstrates:</strong> DOM manipulation, event handling, local storage, and array methods.</p>
+                        
+                        <div class="todo-container">
+                            <div class="todo-header">
+                                <h4><i class="fas fa-clipboard-list"></i> My Tasks</h4>
+                                <p>Add, complete, and manage your daily tasks</p>
+                            </div>
+                            
+                            <div class="todo-input">
+                                <input type="text" id="todoInput" placeholder="Add a new task..." class="form-control">
+                                <button id="addTodoBtn" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add
+                                </button>
+                            </div>
+                            
+                            <div id="todoList" class="todo-list">
+                                <!-- Tasks will be dynamically added here -->
+                            </div>
+                            
+                            <div class="p-3 bg-light text-center">
+                                <small class="text-muted">
+                                    <span id="todoCount">0</span> tasks remaining
+                                    <button id="clearCompleted" class="btn btn-sm btn-outline-danger ms-2">
+                                        <i class="fas fa-trash"></i> Clear Completed
+                                    </button>
+                                </small>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6><i class="fas fa-code"></i> JavaScript Features Used:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Event delegation for dynamic elements</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Local storage for data persistence</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Array methods (filter, map, forEach)</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Template literals for HTML generation</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>ES6 arrow functions</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Destructuring assignment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Weather Application Demo -->
+                    <div class="demo-section mt-4">
+                        <h5><i class="fas fa-cloud-sun"></i> Weather Dashboard Application</h5>
+                        <p><strong>What this demonstrates:</strong> API integration, async/await, error handling, and dynamic UI updates.</p>
+                        
+                        <div class="weather-container">
+                            <div class="weather-header">
+                                <h4><i class="fas fa-thermometer-half"></i> Weather Dashboard</h4>
+                                <p>Real-time weather information</p>
+                            </div>
+                            
+                            <div class="weather-search">
+                                <input type="text" id="weatherInput" placeholder="Enter city name..." class="form-control">
+                                <button id="getWeatherBtn" class="btn btn-light">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            
+                            <div id="weatherInfo" class="weather-info">
+                                <div id="weatherDefault" class="text-center">
+                                    <i class="fas fa-cloud-sun" style="font-size: 4rem; opacity: 0.5;"></i>
+                                    <p class="mt-3 mb-0">Enter a city name to get weather information</p>
+                                    <small class="opacity-75">This demo simulates API calls with sample data</small>
+                                </div>
+                                
+                                <div id="weatherData" style="display: none;">
+                                    <div class="text-center">
+                                        <h3 id="cityName">London</h3>
+                                        <div class="temperature" id="temperature">22°C</div>
+                                        <p id="weatherDescription">Partly Cloudy</p>
+                                    </div>
+                                    
+                                    <div class="weather-details">
+                                        <div class="weather-detail">
+                                            <i class="fas fa-eye"></i>
+                                            <div>
+                                                <div>Visibility</div>
+                                                <div id="visibility">10 km</div>
+                                            </div>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <i class="fas fa-tint"></i>
+                                            <div>
+                                                <div>Humidity</div>
+                                                <div id="humidity">65%</div>
+                                            </div>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <i class="fas fa-wind"></i>
+                                            <div>
+                                                <div>Wind Speed</div>
+                                                <div id="windSpeed">15 km/h</div>
+                                            </div>
+                                        </div>
+                                        <div class="weather-detail">
+                                            <i class="fas fa-thermometer-half"></i>
+                                            <div>
+                                                <div>Feels Like</div>
+                                                <div id="feelsLike">25°C</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div id="weatherError" class="text-center text-danger" style="display: none;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    <p class="mt-2 mb-0">City not found. Please try again.</p>
+                                </div>
+                                
+                                <div id="weatherLoading" class="text-center" style="display: none;">
+                                    <div class="spinner-border text-light" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                    <p class="mt-2 mb-0">Fetching weather data...</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <h6><i class="fas fa-code"></i> Advanced JavaScript Features Used:</h6>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>Fetch API for HTTP requests</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Async/await for promise handling</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Try/catch error handling</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-unstyled">
+                                        <li><i class="fas fa-check text-success me-2"></i>JSON data processing</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Dynamic UI state management</li>
+                                        <li><i class="fas fa-check text-success me-2"></i>Loading states and user feedback</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-graduation-cap"></i> CET138 Assignment 1</h5>
+                    <p>This ePortfolio demonstrates comprehensive understanding of full stack development fundamentals through practical, working examples.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <h5><i class="fas fa-tools"></i> Skills Demonstrated</h5>
+                    <div class="tech-badges">
+                        <span class="tech-badge">HTML5</span>
+                        <span class="tech-badge">CSS3</span>
+                        <span class="tech-badge">Bootstrap 5</span>
+                        <span class="tech-badge">JavaScript ES6+</span>
+                        <span class="tech-badge">Responsive Design</span>
+                        <span class="tech-badge">Accessibility</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p>&copy; 2024 University of Sheffield - Full Stack Development Portfolio</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p><i class="fas fa-code"></i> Built with modern web technologies and best practices</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(44, 62, 80, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(44, 62, 80, 0.95)';
+            }
+        });
+
+        // HTML Form Validation Demo
+        (function() {
+            const form = document.getElementById('demoContactForm');
+            const successMessage = document.getElementById('htmlSuccessMessage');
+
+            form.addEventListener('submit', function(event) {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (form.checkValidity()) {
+                    successMessage.style.display = 'block';
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        form.reset();
+                    }, 3000);
+                }
+
+                form.classList.add('was-validated');
+            });
+        })();
+
+        // Todo List Application
+        (function() {
+            let todos = JSON.parse(localStorage.getItem('todos')) || [];
+            let todoId = Date.now();
+
+            const todoInput = document.getElementById('todoInput');
+            const addBtn = document.getElementById('addTodoBtn');
+            const todoList = document.getElementById('todoList');
+            const todoCount = document.getElementById('todoCount');
+            const clearCompleted = document.getElementById('clearCompleted');
+
+            function saveTodos() {
+                localStorage.setItem('todos', JSON.stringify(todos));
+            }
+
+            function renderTodos() {
+                todoList.innerHTML = '';
+                
+                if (todos.length === 0) {
+                    todoList.innerHTML = `
+                        <div class="text-center py-4 text-muted">
+                            <i class="fas fa-clipboard-list" style="font-size: 3rem; opacity: 0.3;"></i>
+                            <p class="mt-2">No tasks yet. Add one above!</p>
+                        </div>
+                    `;
+                    todoCount.textContent = '0';
+                    return;
+                }
+
+                todos.forEach(todo => {
+                    const todoItem = document.createElement('div');
+                    todoItem.className = `todo-item ${todo.completed ? 'completed' : ''}`;
+                    todoItem.innerHTML = `
+                        <input type="checkbox" ${todo.completed ? 'checked' : ''} 
+                               onchange="toggleTodo(${todo.id})">
+                        <span class="todo-text">${todo.text}</span>
+                        <button class="todo-delete" onclick="deleteTodo(${todo.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    `;
+                    todoList.appendChild(todoItem);
+                });
+
+                const remaining = todos.filter(todo => !todo.completed).length;
+                todoCount.textContent = remaining;
+            }
+
+            function addTodo() {
+                const text = todoInput.value.trim();
+                if (text) {
+                    todos.push({
+                        id: todoId++,
+                        text: text,
+                        completed: false,
+                        createdAt: new Date().toISOString()
+                    });
+                    todoInput.value = '';
+                    saveTodos();
+                    renderTodos();
+                }
+            }
+
+            window.toggleTodo = function(id) {
+                todos = todos.map(todo => 
+                    todo.id === id ? { ...todo, completed: !todo.completed } : todo
+                );
+                saveTodos();
+                renderTodos();
+            };
+
+            window.deleteTodo = function(id) {
+                todos = todos.filter(todo => todo.id !== id);
+                saveTodos();
+                renderTodos();
+            };
+
+            addBtn.addEventListener('click', addTodo);
+            todoInput.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addTodo();
+            });
+
+            clearCompleted.addEventListener('click', () => {
+                todos = todos.filter(todo => !todo.completed);
+                saveTodos();
+                renderTodos();
+            });
+
+            // Initialize
+            renderTodos();
+        })();
+
+        // Weather Application
+        (function() {
+            const weatherInput = document.getElementById('weatherInput');
+            const getWeatherBtn = document.getElementById('getWeatherBtn');
+            const weatherDefault = document.getElementById('weatherDefault');
+            const weatherData = document.getElementById('weatherData');
+            const weatherError = document.getElementById('weatherError');
+            const weatherLoading = document.getElementById('weatherLoading');
+
+            // Sample weather data for demonstration
+            const sampleWeatherData = {
+                london: {
+                    city: 'London',
+                    temperature: '18°C',
+                    description: 'Cloudy',
+                    visibility: '8 km',
+                    humidity: '72%',
+                    windSpeed: '12 km/h',
+                    feelsLike: '20°C'
+                },
+                paris: {
+                    city: 'Paris',
+                    temperature: '22°C',
+                    description: 'Sunny',
+                    visibility: '15 km',
+                    humidity: '45%',
+                    windSpeed: '8 km/h',
+                    feelsLike: '24°C'
+                },
+                newyork: {
+                    city: 'New York',
+                    temperature: '15°C',
+                    description: 'Partly Cloudy',
+                    visibility: '12 km',
+                    humidity: '60%',
+                    windSpeed: '18 km/h',
+                    feelsLike: '17°C'
+                },
+                tokyo: {
+                    city: 'Tokyo',
+                    temperature: '25°C',
+                    description: 'Clear Sky',
+                    visibility: '20 km',
+                    humidity: '55%',
+                    windSpeed: '10 km/h',
+                    feelsLike: '27°C'
+                }
+            };
+
+            function showLoading() {
+                weatherDefault.style.display = 'none';
+                weatherData.style.display = 'none';
+                weatherError.style.display = 'none';
+                weatherLoading.style.display = 'block';
+            }
+
+            function hideLoading() {
+                weatherLoading.style.display = 'none';
+            }
+
+            function showWeatherData(data) {
+                document.getElementById('cityName').textContent = data.city;
+                document.getElementById('temperature').textContent = data.temperature;
+                document.getElementById('weatherDescription').textContent = data.description;
+                document.getElementById('visibility').textContent = data.visibility;
+                document.getElementById('humidity').textContent = data.humidity;
+                document.getElementById('windSpeed').textContent =
